@@ -141,6 +141,12 @@ This operation has been cancelled due to restrictions in effect on this computer
 Please contact your system administrator.
 ```
 
+**Jordan Lee blocked from opening Control Panel:**
+
+<img width="1009" height="801" alt="643190022-8e582449-23a1-4fb9-adcc-38147840e1a6" src="https://github.com/user-attachments/assets/119db906-f175-4168-8ba9-bc8f58944b81" />
+
+
+
 I then signed out of Jordan’s account and signed back in as the domain Administrator. Running `control` opened Control Panel normally.
 
 This proved the restriction was following Jordan’s user object in `Lab-Users`. It was not blocking every account on the workstation.
@@ -177,6 +183,12 @@ The configured notice was:
 
 Unlike the Control Panel restriction, this notice appears before a user signs in. That is because it follows the `SUBARU` computer object rather than an individual user account.
 
+**Computer-side logon notice displayed before sign-in:**
+
+<img width="1040" height="864" alt="317694b4-d630-4a76-9c4e-f428e1126242" src="https://github.com/user-attachments/assets/c6f53f44-43fa-400d-b6d6-97faa9f58e4f" />
+
+
+
 ---
 
 ## Troubleshooting Log
@@ -193,6 +205,11 @@ gpupdate /force
 User Policy completed successfully, but Computer Policy failed.
 
 The error stated that Windows could not determine whether new Group Policy settings should be enforced because the workstation clock was not synchronized with a domain controller.
+
+**Initial Group Policy failure caused by the domain clock mismatch:**
+
+<img width="1000" height="829" alt="7be60099-a968-4331-8a0a-6b8192e4996a" src="https://github.com/user-attachments/assets/281143d7-6e6d-4d89-a0f3-bf65e2a8297f" />
+
 
 **Diagnosis:**
 I did not already have clock synchronization at the top of my troubleshooting checklist. The error message provided the clue, so I compared the clocks directly.
@@ -266,6 +283,11 @@ gpupdate /force
 ```
 
 The final result was:
+
+**Successful policy refresh after repairing domain synchronization and authentication:**
+
+<img width="1048" height="845" alt="148ed01f-e033-46ab-8b32-eaa8c2aaa9e9" src="https://github.com/user-attachments/assets/6314b0a7-2e46-4052-a67d-7bc9142751bf" />
+
 
 ```text
 Computer Policy update has completed successfully.
